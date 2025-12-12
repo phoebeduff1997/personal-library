@@ -1,0 +1,13 @@
+.rating {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+
+    .star {
+        color: goldenrod;
+    }
+
+    p {
+        margin-left: 5px;
+    }
+}

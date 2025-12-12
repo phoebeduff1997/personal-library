@@ -1,0 +1,15 @@
+.top-buttons {
+    display: flex;
+    justify-content: right;
+    padding-top: var(--default-padding);
+    padding-right: var(--default-padding);
+}
+
+.flex-container{
+    width: 100%;
+    height: calc(100% - 60px);
+    display: flex;
+    flex-wrap: wrap;
+    overflow: auto;
+    cursor: pointer;
+}

@@ -1,0 +1,35 @@
+.form-header {
+    position: relative;
+
+    .close-button {
+        position: absolute;
+        right:10px;
+    }
+
+    .title {
+        position: absolute;
+        left:10px;
+    }
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.star-rating-review {
+    .star-selected {
+        color: goldenrod;
+    }
+
+    .star-not-selected {
+        color: lightgray;
+    }
+
+    .star {
+        font-size: 50px;
+        height: 50px;
+        width: 50px;
+        cursor: pointer;
+    }
+}
+

@@ -1,0 +1,10 @@
+<div class="top-buttons">
+    <button matButton="filled" (click)="openCreateBookDialog()">Add new book</button>
+</div>
+<div class="flex-container">
+    @for (bookSummary of bookSummaries(); track bookSummary.id) {
+        <app-book-card [bookSummary]="bookSummary" [routerLink]="['/books', bookSummary.id]"></app-book-card>
+    } @empty {
+        <p>nothing here!</p>
+    }
+</div>

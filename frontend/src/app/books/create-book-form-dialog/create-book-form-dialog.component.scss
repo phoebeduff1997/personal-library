@@ -1,0 +1,29 @@
+.form-header {
+    position: relative;
+
+    .close-button {
+        position: absolute;
+        right:10px;
+    }
+
+    .title {
+        position: absolute;
+        left:10px;
+    }
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-upload {
+    margin-bottom: var(--default-padding);
+
+    .upload-btn {
+        margin-right: var(--medium-padding);
+    }
+}

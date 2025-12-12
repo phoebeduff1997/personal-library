@@ -1,0 +1,62 @@
+<mat-dialog-actions class="form-header">
+    <button mat-icon-button class="close-button" [mat-dialog-close]="null">
+        <mat-icon color="warn">close</mat-icon>
+    </button>
+    <h2 mat-dialog-title class="title">Create New Book</h2>
+</mat-dialog-actions>
+<mat-dialog-content>
+    <form [formGroup]="newBookForm">
+        <mat-form-field>
+            <mat-label>Book Name</mat-label>
+            <input matInput formControlName="name">
+            @if (newBookForm.controls['name'].errors) {
+                <mat-error>Book must have a name</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Author</mat-label>
+            <input matInput formControlName="author">
+            @if (newBookForm.controls['author'].errors) {
+                <mat-error>Book must have an author</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+                @for (category of categoryArray(); track category){
+                    <mat-option value="{{category}}">{{category| displayStringEnumValues}}</mat-option>
+                }
+            </mat-select>
+            @if (newBookForm.controls['category'].errors) {
+                <mat-error>Book must have a category</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>ISBN Number</mat-label>
+            <input matInput formControlName="isbn">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Publication Year</mat-label>
+            <input matInput formControlName="publicationYear">
+            @if (newBookForm.controls['publicationYear'].errors) {
+                <mat-error>Book must have a publication year between 0 and {{currentYear}}</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description"></textarea>
+        </mat-form-field>
+        <input type="file" class="file-input"
+               (change)="onFileSelected($event)" #fileUpload>
+        <div class="file-upload">
+            <button mat-mini-fab color="primary" class="upload-btn"
+                    (click)="fileUpload.click()">
+                <mat-icon>attach_file</mat-icon>
+            </button>
+            {{fileName || "No file uploaded yet."}}
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton="filled" shadow-none [disabled]="!newBookForm.valid" (click)="saveBook()">Save</button>
+</mat-dialog-actions>

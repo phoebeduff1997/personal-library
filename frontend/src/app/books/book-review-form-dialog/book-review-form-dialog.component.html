@@ -1,0 +1,27 @@
+<mat-dialog-actions class="form-header">
+    <button mat-icon-button class="close-button" [mat-dialog-close]="null">
+        <mat-icon color="warn">close</mat-icon>
+    </button>
+    <h2 mat-dialog-title class="title">Review book</h2>
+</mat-dialog-actions>
+<mat-dialog-content>
+    <form [formGroup]="reviewForm">
+        <div class="star-rating-review">
+            <mat-icon class="star" [ngClass]="starCssClasses(1)" (click)="getStarRating(1)">star_rate</mat-icon>
+            <mat-icon class="star" [ngClass]="starCssClasses(2)" (click)="getStarRating(2)">star_rate</mat-icon>
+            <mat-icon class="star" [ngClass]="starCssClasses(3)" (click)="getStarRating(3)">star_rate</mat-icon>
+            <mat-icon class="star" [ngClass]="starCssClasses(4)" (click)="getStarRating(4)">star_rate</mat-icon>
+            <mat-icon class="star" [ngClass]="starCssClasses(5)" (click)="getStarRating(5)">star_rate</mat-icon>
+        </div>
+        @if (reviewForm.controls['rating'].errors) {
+            <mat-error>Review must have a star rating</mat-error>
+        }
+        <mat-form-field>
+            <mat-label>Summary</mat-label>
+            <textarea matInput rows="5" formControlName="summary" class="review-box"></textarea>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton="filled" shadow-none [disabled]="!reviewForm.valid" (click)="saveReview()">Save</button>
+</mat-dialog-actions>

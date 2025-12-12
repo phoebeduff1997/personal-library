@@ -1,0 +1,75 @@
+<div>
+    <button matButton class="back-button" (click)="returnToBooks()">Return to books</button>
+    <button matButton="filled" color="warn" class="delete-button" (click)="openConfirmationDialog()">Delete book</button>
+</div>
+
+<div class="book-info-wrapper">
+    <mat-grid-list cols="4" rowHeight="100vh" class="book-info-grid">
+        <mat-grid-tile class="book-information">
+            <div>
+                <app-book-card [bookSummary]="bookSummary"
+                               [showAdditionalDetails]="true"
+                               [bookAdditionalData]="bookAdditionalData">
+                </app-book-card>
+            </div>
+        </mat-grid-tile>
+        <mat-grid-tile class="description-information">
+            <mat-card>
+                <mat-card-header class="description-information-card-header">
+                    <mat-card-title>{{book().name}}</mat-card-title>
+                    <mat-card-subtitle>{{book().author}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content class="description">
+                    <p>{{book().description}}</p>
+                </mat-card-content>
+            </mat-card>
+        </mat-grid-tile>
+        <mat-grid-tile class="review-information">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title class="review-title">
+                        <p class="review-title-text">Review</p>
+                        @if (book().review) {
+                            <mat-icon class="edit-button" (click)="openReviewDialog()">edit</mat-icon>
+                        }
+                    </mat-card-title>
+                    <mat-card-subtitle>
+                        <app-star-rating class="star-rating" [rating]="book().review?.rating"></app-star-rating>
+                    </mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    @if (book().review) {
+                        <p>{{book().review.summary}}</p>
+                    } @else {
+                        <p>This book has not been reviewed yet</p>
+                        <div class="add-review-button">
+                            <button matButton="tonal" (click)="openReviewDialog()">Click here to add a review</button>
+                        </div>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </mat-grid-tile>
+        <mat-grid-tile>
+            <mat-card class="notes-information">
+                <mat-card-header class="notes-header">
+                    <mat-card-title>Notes</mat-card-title>
+                </mat-card-header>
+                <mat-card-content class="notes-content">
+                    @for (note of book().notes; track note.id) {
+                        <div class="individual-note-item">
+                            <p class="note-text">{{note.note}}</p>
+                            <mat-icon class="note-icon" (click)="deleteNote(note)">delete_outlined</mat-icon>
+                        </div>
+                        <mat-divider></mat-divider>
+                    }
+                </mat-card-content>
+                <mat-card-footer class="notes-footer">
+                    <mat-form-field class="notes-input">
+                        <mat-label>Press enter to save note</mat-label>
+                        <textarea #txtInput [(ngModel)]="noteInput" (keyup.enter)="saveNote()" matInput></textarea>
+                    </mat-form-field>
+                </mat-card-footer>
+            </mat-card>
+        </mat-grid-tile>
+    </mat-grid-list>
+</div>

@@ -1,0 +1,10 @@
+<div class="rating">
+    <p>Rating:</p>
+    @if (ratingIsValid) {
+        @for (i of [].constructor(rating); track $index) {
+            <mat-icon class="star">star_rate</mat-icon>
+        }
+    } @else {
+        <p><em>No review...</em></p>
+    }
+</div>

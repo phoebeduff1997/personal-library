@@ -1,0 +1,15 @@
+package com.example.demo.entities.enums;
+
+public enum Category
+{
+    ROMANCE,
+    HORROR,
+	MYSTERY_AND_THRILLER,
+	FANTASY,
+	SCIENCE_FICTION,
+	YOUNG_ADULT,
+	NON_FICTION,
+	HISTORICAL_FICTION,
+	ACTION_AND_ADVENTURE,
+	CONTEMPORARY_FICTION
+}

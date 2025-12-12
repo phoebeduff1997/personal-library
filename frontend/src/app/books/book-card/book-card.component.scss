@@ -1,0 +1,49 @@
+.book-card-wrapper {
+    padding: var(--default-padding);
+
+    .book-summary-class {
+        width: 200px;
+        height: fit-content;
+
+        .image-container {
+            height: 200px;
+            width: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .image {
+                max-height: 100%;
+                max-width: 100%;
+            }
+        }
+
+        .footer{
+            margin: var(--medium-padding) var(--default-padding) var(--medium-padding) var(--default-padding);
+
+            .category, .status {
+                display: flex;
+                justify-content: center;
+            }
+
+            .publication-year, .isbn {
+                display: flex;
+                justify-content: right;
+            }
+
+            .status {
+                ::ng-deep .mat-mdc-chip .mat-mdc-chip-action {
+                    cursor: pointer;
+                }
+            }
+
+
+
+            p {
+                margin-top: var(--medium-padding);
+                margin-bottom: var(--medium-padding);
+            }
+        }
+    }
+
+}

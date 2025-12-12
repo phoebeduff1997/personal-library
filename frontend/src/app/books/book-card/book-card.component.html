@@ -1,0 +1,49 @@
+<div class="book-card-wrapper">
+    <mat-card class="book-summary-class">
+        @if (!showAdditionalDetails) {
+            <mat-card-header>
+                <mat-card-title>{{bookSummary.name}}</mat-card-title>
+                <mat-card-subtitle>{{bookSummary.author}}</mat-card-subtitle>
+            </mat-card-header>
+        }
+        <div class="image-container">
+            @if(bookSummary.imageData) {
+                <img class="image" [src]="bookSummary.imageData">
+            } @else {
+                <img class="image" src="default-book.jpg">
+            }
+        </div>
+        <mat-card-content>
+        </mat-card-content>
+        <mat-card-footer>
+            <div class="footer">
+                <div class="category">
+                    <mat-chip [style.background-color]="categoryToColor(bookSummary.category)">
+                        {{bookSummary.category | displayStringEnumValues}}</mat-chip>
+                </div>
+                @if (showAdditionalDetails) {
+                    <div class="publication-year">
+                        <p>Publication year: {{publicationDisplayText}}</p>
+                    </div>
+                    <div class="isbn">
+                        <p>ISBN: {{isbnDisplayText}}</p>
+                    </div>
+                    <div class="status">
+                        <mat-chip [style.background-color]="statusToColor(bookSummary.readingStatus?.status)"
+                                  [matMenuTriggerFor]="statusMenu">
+                            {{bookSummary.readingStatus?.status | displayStringEnumValues}}</mat-chip>
+                    </div>
+                }
+                @if(!showAdditionalDetails) {
+                    <app-star-rating [rating]="bookSummary.rating"></app-star-rating>
+                }
+            </div>
+        </mat-card-footer>
+    </mat-card>
+</div>
+
+<mat-menu #statusMenu="matMenu" yPosition="above">
+    @for (status of statusArray(); track status){
+        <button mat-menu-item (click)="changeStatus(status)">{{status| displayStringEnumValues}}</button>
+    }
+</mat-menu>
